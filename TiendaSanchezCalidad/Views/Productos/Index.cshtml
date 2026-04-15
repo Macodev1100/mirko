@@ -1,0 +1,234 @@
+﻿@model List<CapaEntidad.Producto>
+@{
+    ViewBag.Title = "Productos";
+}
+
+<div class="container-fluid px-4 animate-fadeIn">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <div>
+            <h1 class="mb-1 text-gradient">
+                <i class="fas fa-boxes me-2"></i>Productos
+            </h1>
+            <p class="text-muted mb-0">Gestión completa del catálogo de productos</p>
+        </div>
+        <a class="btn btn-primary" href="@Url.Action("Crear", "Productos")">
+            <i class="fas fa-plus me-2"></i>Nuevo Producto
+        </a>
+    </div>
+
+    @if (TempData["MensajeOk"] != null)
+    {
+        <div class="alert alert-success border-0 animate-fadeIn">
+            <i class="fas fa-check-circle me-2"></i>@TempData["MensajeOk"]
+        </div>
+    }
+    @if (TempData["MensajeError"] != null)
+    {
+        <div class="alert alert-danger border-0 animate-fadeIn">
+            <i class="fas fa-exclamation-circle me-2"></i>@TempData["MensajeError"]
+        </div>
+    }
+
+    <!-- Filtros y Búsqueda -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Buscar producto...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="filterCategoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="filterEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activos</option>
+                        <option value="inactivo">Inactivos</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i>Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjeta de Tabla -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>
+                <i class="fas fa-list me-2"></i>
+                Listado de Productos (<span id="totalProducts">@(Model?.Count ?? 0)</span>)
+            </span>
+            <div>
+                <button class="btn btn-sm btn-outline-light" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel me-1"></i>Exportar
+                </button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="productosTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;" class="text-center">#</th>
+                            <th>Producto</th>
+                            <th>Marca</th>
+                            <th>Categoría</th>
+                            <th class="text-end">Precio</th>
+                            <th class="text-center">Stock</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-end" style="width: 200px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Count > 0)
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr data-categoria="@(item.Categoria?.Descripcion ?? "")" data-estado="@(item.Activo ? "activo" : "inactivo")">
+                                    <td class="text-center">
+                                        <div class="stat-icon @(item.Activo ? "primary" : "secondary")" style="width: 40px; height: 40px; font-size: 0.875rem; margin: 0;">
+                                            @item.IdProducto
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@item.Nombre</div>
+                                        <small class="text-muted">@item.Descripcion</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-tag me-1"></i>
+                                            @(item.Marca?.Descripcion ?? "Sin marca")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            <i class="fas fa-folder me-1"></i>
+                                            @(item.Categoria?.Descripcion ?? "Sin categoría")
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <span class="fw-bold text-success">S/ @item.Precio.ToString("N2")</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Stock > 10)
+                                        {
+                                            <span class="badge bg-success">@item.Stock unidades</span>
+                                        }
+                                        else if (item.Stock > 0)
+                                        {
+                                            <span class="badge bg-warning">@item.Stock unidades</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Sin stock</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.Activo)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i>Activo
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-times-circle me-1"></i>Inactivo
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="btn-group" role="group">
+                                            <a class="btn btn-sm btn-warning" href="@Url.Action("Editar", "Productos", new { id = item.IdProducto })" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            @using (Html.BeginForm("Eliminar", "Productos", FormMethod.Post, new { @class = "d-inline" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="idProducto" value="@item.IdProducto" />
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro de eliminar este producto?');" title="Eliminar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center py-5">
+                                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted mb-0">No hay productos registrados</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    // Búsqueda en tiempo real
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        filterTable();
+    });
+
+    // Filtros
+    document.getElementById('filterCategoria').addEventListener('change', filterTable);
+    document.getElementById('filterEstado').addEventListener('change', filterTable);
+
+    function filterTable() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const categoriaFilter = document.getElementById('filterCategoria').value.toLowerCase();
+        const estadoFilter = document.getElementById('filterEstado').value.toLowerCase();
+        const rows = document.querySelectorAll('#productosTable tbody tr');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            const categoria = row.getAttribute('data-categoria')?.toLowerCase() || '';
+            const estado = row.getAttribute('data-estado')?.toLowerCase() || '';
+
+            const matchSearch = text.includes(searchTerm);
+            const matchCategoria = !categoriaFilter || categoria.includes(categoriaFilter);
+            const matchEstado = !estadoFilter || estado === estadoFilter;
+
+            if (matchSearch && matchCategoria && matchEstado) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        document.getElementById('totalProducts').textContent = visibleCount;
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('filterCategoria').value = '';
+        document.getElementById('filterEstado').value = '';
+        filterTable();
+    }
+
+    function exportToExcel() {
+        alert('Funcionalidad de exportación en desarrollo');
+    }
+</script>
+}

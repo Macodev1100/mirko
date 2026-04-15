@@ -1,0 +1,322 @@
+﻿@model TiendaSanchezCalidad.Models.LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Comercial Sánchez</title>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/all.min.css")" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-left {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .login-left h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .login-left p {
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 0.75rem 0;
+            position: relative;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: #667eea;
+        }
+
+        .demo-credentials {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .demo-credentials h6 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            color: #9ca3af;
+        }
+
+        .demo-credentials ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .demo-credentials li {
+            margin: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .login-right {
+            background: white;
+            padding: 3rem;
+        }
+
+        .login-right h3 {
+            color: #1f2937;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .login-right h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        .form-control {
+            border-radius: 0.75rem;
+            border: 2px solid #e5e7eb;
+            padding: 0.875rem 1.25rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .alert {
+            border-radius: 0.75rem;
+            border: none;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @@keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .input-icon .form-control {
+            padding-left: 3rem;
+        }
+
+        @@media (max-width: 768px) {
+            .login-left {
+                padding: 2rem;
+            }
+            .login-right {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container login-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card login-card border-0">
+                    <div class="row g-0">
+                        <div class="col-md-5 login-left text-white">
+                            <div class="mb-4">
+                                <i class="fas fa-store fa-3x mb-3" style="color: #667eea;"></i>
+                                <h2>Comercial Sánchez</h2>
+                                <p>Sistema integral de gestión comercial con módulos administrativos avanzados</p>
+                            </div>
+
+                            <div class="features mt-4">
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <span>Dashboard con estadísticas en tiempo real</span>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <span>Gestión completa de ventas y carrito</span>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-boxes"></i>
+                                    </div>
+                                    <span>Control de inventario y productos</span>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <span>Administración de usuarios y clientes</span>
+                                </div>
+                            </div>
+
+                            <div class="demo-credentials">
+                                <h6><i class="fas fa-key me-2"></i>Credenciales de demostración</h6>
+                                <ul>
+                                    <li><strong>Admin:</strong> admin@tienda.com / admin123</li>
+                                    <li><strong>Vendedor:</strong> vendedor@tienda.com / vendedor123</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 login-right">
+                            <div class="text-center mb-4">
+                                <h3>Iniciar Sesión</h3>
+                            </div>
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger">
+                                    <i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error
+                                </div>
+                            }
+
+                            @using (Html.BeginForm("Login", "Acceso", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <div class="mb-3">
+                                    <label class="form-label"><i class="fas fa-envelope me-2"></i>Correo Electrónico</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-user"></i>
+                                        @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", placeholder = "admin@tienda.com", autocomplete = "email" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger small mt-1" })
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label"><i class="fas fa-lock me-2"></i>Contraseña</label>
+                                    <div class="input-icon">
+                                        <i class="fas fa-key"></i>
+                                        @Html.PasswordFor(m => m.Clave, new { @class = "form-control", placeholder = "••••••••", autocomplete = "current-password" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.Clave, "", new { @class = "text-danger small mt-1" })
+                                </div>
+
+                                <button type="submit" class="btn btn-login w-100">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                </button>
+                            }
+
+                            <div class="text-center mt-4">
+                                <small class="text-muted">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Conexión segura y encriptada
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <small class="text-white opacity-75">
+                        © 2024 Comercial Sánchez. Sistema de Gestión Comercial v1.0
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

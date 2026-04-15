@@ -1,0 +1,374 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="container-fluid px-4 animate-fadeIn">
+    <h1 class="mt-4 mb-1 text-gradient">Dashboard</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">Panel de Control</li>
+    </ol>
+
+    <!-- Banner de Bienvenida -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 1.5rem;">
+                <div class="card-body p-4 text-white">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2 fw-bold">¡Bienvenido, @Session["UsuarioNombre"]!</h2>
+                            <p class="mb-0 opacity-75">
+                                <i class="fas fa-chart-line me-2"></i>
+                                @ViewBag.EstadoConexion
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end d-none d-md-block">
+                            <i class="fas fa-store fa-5x opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Administración de Base de Datos (Solo para Admin) -->
+    @if (Session["UsuarioRol"] != null && Session["UsuarioRol"].ToString() == "Administrador")
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <i class="fas fa-database me-2"></i>
+                        <strong>Panel de Administración de Base de Datos</strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-2 fw-bold">Gestión de Datos de Prueba</h6>
+                                <p class="mb-0 text-muted small">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Advertencia:</strong> Estas acciones son irreversibles y afectan toda la base de datos.
+                                </p>
+                                <ul class="list-unstyled mt-2 mb-0 small text-muted">
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>Poblar BD: Inserta 100 clientes, 200 productos, 50 ventas y más datos de prueba</li>
+                                    <li><i class="fas fa-trash-alt text-danger me-2"></i>Limpiar BD: Elimina TODOS los datos (excepto 1 usuario admin)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button type="button" class="btn btn-success btn-lg mb-2 w-100" onclick="poblarBD()">
+                                    <i class="fas fa-plus-circle me-2"></i>Poblar Base de Datos
+                                </button>
+                                <button type="button" class="btn btn-danger btn-lg w-100" onclick="confirmarLimpiarBD()">
+                                    <i class="fas fa-trash-alt me-2"></i>Limpiar Base de Datos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Tarjetas de Estadísticas -->
+    <div class="row g-4 mb-4 animate-slideInLeft">
+        <!-- Productos -->
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon primary">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <h2 class="stat-value">@ViewBag.TotalProductos</h2>
+                <p class="stat-label">Productos Totales</p>
+                <div class="mt-2">
+                    <a href="@Url.Action("Index", "Productos")" class="btn btn-sm btn-primary">
+                        <i class="fas fa-arrow-right me-1"></i>Ver detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clientes -->
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h2 class="stat-value">@ViewBag.TotalClientes</h2>
+                <p class="stat-label">Clientes Registrados</p>
+                <div class="mt-2">
+                    <a href="@Url.Action("Index", "Clientes")" class="btn btn-sm btn-success">
+                        <i class="fas fa-arrow-right me-1"></i>Ver detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventas -->
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2 class="stat-value">@ViewBag.TotalVentas</h2>
+                <p class="stat-label">Ventas Realizadas</p>
+                <div class="mt-2">
+                    <a href="@Url.Action("Index", "Ventas")" class="btn btn-sm btn-warning text-white">
+                        <i class="fas fa-arrow-right me-1"></i>Ver detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monto Vendido -->
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon info">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h2 class="stat-value">S/ @String.Format("{0:N2}", ViewBag.MontoVendido)</h2>
+                <p class="stat-label">Monto Total Vendido</p>
+                <div class="mt-2">
+                    <span class="badge bg-success">
+                        <i class="fas fa-arrow-up me-1"></i>Activo
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos y Detalles -->
+    <div class="row g-4">
+        <!-- Gráfico Principal -->
+        <div class="col-xl-8">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Resumen Operativo
+                </div>
+                <div class="card-body">
+                    <!-- Badges de información -->
+                    <div class="row mb-3">
+                        <div class="col-md-3 col-6 mb-2">
+                            <div class="p-3 bg-light rounded text-center">
+                                <div class="text-muted small">Categorías</div>
+                                <div class="h4 mb-0 fw-bold">@ViewBag.TotalCategorias</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <div class="p-3 bg-light rounded text-center">
+                                <div class="text-muted small">Marcas</div>
+                                <div class="h4 mb-0 fw-bold">@ViewBag.TotalMarcas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <div class="p-3 bg-light rounded text-center">
+                                <div class="text-muted small">Usuarios</div>
+                                <div class="h4 mb-0 fw-bold">@ViewBag.TotalUsuarios</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-2">
+                            <div class="p-3 bg-light rounded text-center">
+                                <div class="text-muted small">En Carrito</div>
+                                <div class="h4 mb-0 fw-bold">@ViewBag.TotalCarrito</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <canvas id="resumenChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Lateral -->
+        <div class="col-xl-4">
+            <!-- Acciones Rápidas -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-bolt me-2"></i>
+                    Acciones Rápidas
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-outline-primary" href="@Url.Action("Index", "Productos")">
+                            <i class="fas fa-boxes me-2"></i>Gestionar Productos
+                        </a>
+                        <a class="btn btn-outline-success" href="@Url.Action("Index", "Ventas")">
+                            <i class="fas fa-receipt me-2"></i>Ver Ventas
+                        </a>
+                        <a class="btn btn-outline-info" href="@Url.Action("Index", "Clientes")">
+                            <i class="fas fa-users me-2"></i>Gestionar Clientes
+                        </a>
+                        <a class="btn btn-outline-warning" href="@Url.Action("Index", "Carrito")">
+                            <i class="fas fa-shopping-cart me-2"></i>Ver Carrito
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Últimas Transacciones -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Distribución de Ventas
+                </div>
+                <div class="card-body">
+                    <canvas id="ventasChart" height="200"></canvas>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Últimas 5 transacciones
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información Adicional -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="alert alert-info border-0" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-info-circle fa-2x me-3"></i>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Sistema en Operación</h6>
+                        <p class="mb-0 small">
+                            El panel refleja información en tiempo real desde la base de datos. 
+                            Todos los módulos están integrados y funcionando correctamente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    const labelsResumen = @Html.Raw(ViewBag.ChartLabels);
+    const valuesResumen = @Html.Raw(ViewBag.ChartValues);
+    const labelsVentas = @Html.Raw(ViewBag.ChartVentasLabels);
+    const valuesVentas = @Html.Raw(ViewBag.ChartVentasValues);
+
+    if (document.getElementById('resumenChart')) {
+        new Chart(document.getElementById('resumenChart'), {
+            type: 'bar',
+            data: {
+                labels: labelsResumen,
+                datasets: [{
+                    label: 'Cantidad',
+                    data: valuesResumen,
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)'
+                    ],
+                    borderRadius: 10,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        borderRadius: 8
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    if (document.getElementById('ventasChart')) {
+        new Chart(document.getElementById('ventasChart'), {
+            type: 'doughnut',
+            data: {
+                labels: labelsVentas,
+                datasets: [{
+                    data: valuesVentas,
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(139, 92, 246, 0.8)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        borderRadius: 8
+                    }
+                }
+            }
+        });
+    }
+
+    // Funciones para gestión de base de datos
+    function poblarBD() {
+        if (confirm('¿Estás seguro de que deseas poblar la base de datos?\n\nEsto agregará:\n- 100 clientes\n- 200 productos\n- 50 ventas\n- Categorías, marcas, usuarios y más datos de prueba')) {
+            // Mostrar loader
+            const btn = event.target;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Poblando...';
+
+            // Crear formulario y enviar POST
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("PoblarBD", "Database")';
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    function confirmarLimpiarBD() {
+        if (confirm('⚠️ ADVERTENCIA CRÍTICA ⚠️\n\n¿Estás ABSOLUTAMENTE SEGURO de que deseas ELIMINAR TODOS los datos?\n\nEsta acción:\n- Eliminará TODOS los productos\n- Eliminará TODAS las ventas\n- Eliminará TODOS los clientes\n- Eliminará TODAS las categorías y marcas\n- Solo mantendrá 1 usuario administrador\n\nEsta acción NO se puede deshacer.\n\nEscribe "CONFIRMAR" para continuar.')) {
+            const confirmacion = prompt('Escribe "CONFIRMAR" en mayúsculas para proceder:');
+            if (confirmacion === 'CONFIRMAR') {
+                // Mostrar loader
+                const btn = event.target;
+                const originalHTML = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Limpiando...';
+
+                // Crear formulario y enviar POST
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '@Url.Action("LimpiarBD", "Database")';
+                document.body.appendChild(form);
+                form.submit();
+            } else if (confirmacion !== null) {
+                alert('Confirmación incorrecta. La acción ha sido cancelada.');
+            }
+        }
+    }
+</script>
+}

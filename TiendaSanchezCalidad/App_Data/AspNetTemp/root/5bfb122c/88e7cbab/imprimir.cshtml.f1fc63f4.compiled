@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="2" virtualPath="/Views/Ventas/Imprimir.cshtml" hash="30985144" filehash="ffffc5bedbd7a2ec" flags="110000" assembly="App_Web_u4wpal2h" type="ASP._Page_Views_Ventas_Imprimir_cshtml">
+    <filedeps>
+        <filedep name="/Views/Ventas/Imprimir.cshtml" />
+    </filedeps>
+</preserve>

@@ -1,0 +1,56 @@
+## Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## ASP.NET
+App_Data/AspNetTemp/
+[Pp]ackages/
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## SQL Server files
+*.mdf
+*.ldf
+*.ndf
+
+## Archivos de respaldo
+*.bak
+*~
+
+## Archivos temporales y documentación basura
+*.txt
+!README.txt
+resultado_poblacion.txt
+*_FIXED.sql
+ACCORDION_*.md
+DIAGNOSTICO_*.md
+RESUMEN_*.md
+SOLUCION_ACCORDION*.md
+ANALISIS_*.md
+MEJORAS_*.md
+LIMPIEZA_*.md
+ICONO_*.md
+SIDEBAR_*.md
+INFORME_TIPOGRAFIA*.md
+
+## Archivos map innecesarios
+*.map

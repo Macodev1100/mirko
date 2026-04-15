@@ -1,0 +1,57 @@
+﻿@model List<CapaEntidad.DetalleVenta>
+@{
+    Layout = null;
+    decimal totalGeneral = Model != null ? Model.Sum(x => x.Total) : 0;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Comprobante de venta</title>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+</head>
+<body class="p-4">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2>Tienda Sánchez</h2>
+            <p class="mb-0">Comprobante de venta #@ViewBag.IdVenta</p>
+            <small>Fecha de impresión: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</small>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Producto.Nombre</td>
+                            <td>@item.Cantidad</td>
+                            <td>S/ @item.Producto.Precio</td>
+                            <td>S/ @item.Total</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Total general</th>
+                    <th>S/ @totalGeneral</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <script>
+        window.onload = function () { window.print(); }
+    </script>
+</body>
+</html>

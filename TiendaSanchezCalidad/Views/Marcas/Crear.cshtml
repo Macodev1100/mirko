@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "Nueva marca";
+}
+<h2 class="mt-4">Registrar marca</h2>
+@if (ViewBag.MensajeError != null)
+{
+    <div class="alert alert-danger">@ViewBag.MensajeError</div>
+}
+@using (Html.BeginForm("Crear", "Marcas", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <div class="card shadow-sm mt-3"><div class="card-body row g-3">
+        <div class="col-md-8"><label class="form-label">Descripción</label><input name="descripcion" class="form-control" required /></div>
+        <div class="col-md-4 d-flex align-items-end"><div class="form-check"><input type="hidden" name="activo" value="false" /><input name="activo" class="form-check-input" type="checkbox" checked="checked" value="true" /><label class="form-check-label">Activo</label></div></div>
+    </div><div class="card-footer text-end"><a class="btn btn-secondary" href="@Url.Action("Index", "Marcas")">Volver</a><button class="btn btn-primary" type="submit">Guardar</button></div></div>
+}

@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="2" virtualPath="/Views/Acceso/Login.cshtml" hash="30985144" filehash="2b320f50e559" flags="110000" assembly="App_Web_5zdmxqes" type="ASP._Page_Views_Acceso_Login_cshtml">
+    <filedeps>
+        <filedep name="/Views/Acceso/Login.cshtml" />
+    </filedeps>
+</preserve>

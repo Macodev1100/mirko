@@ -1,0 +1,46 @@
+﻿@model List<CapaEntidad.Categoria>
+@{
+    ViewBag.Title = "Categorías";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <div>
+        <h2>Categorías</h2>
+        <p class="text-muted mb-0">Mantenimiento básico de categorías.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Crear", "Categorias")">Nueva categoría</a>
+</div>
+
+@if (TempData["MensajeOk"] != null)
+{
+    <div class="alert alert-success">@TempData["MensajeOk"]</div>
+}
+@if (TempData["MensajeError"] != null)
+{
+    <div class="alert alert-danger">@TempData["MensajeError"]</div>
+}
+
+<div class="card shadow-sm"><div class="card-body">
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Descripción</th><th>Activo</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.IdCategoria</td>
+            <td>@item.Descripcion</td>
+            <td>@(item.Activo ? "Sí" : "No")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-warning" href="@Url.Action("Editar", "Categorias", new { id = item.IdCategoria })">Editar</a>
+                @using (Html.BeginForm("Eliminar", "Categorias", FormMethod.Post, new { @class = "d-inline" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="idCategoria" value="@item.IdCategoria" />
+                    <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div></div>

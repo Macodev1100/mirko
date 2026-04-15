@@ -1,0 +1,202 @@
+﻿@{
+    var estaAutenticado = Session["UsuarioCorreo"] != null;
+    var usuarioRol = (Session["UsuarioRol"] ?? "Invitado").ToString();
+    var esAdministrador = usuarioRol == "Administrador";
+    var rutaInicio = estaAutenticado ? Url.Action("Index", "Home") : Url.Action("Login", "Acceso");
+    var rutaClientes = estaAutenticado ? Url.Action("Index", "Clientes") : Url.Action("Login", "Acceso");
+    var rutaCarrito = estaAutenticado ? Url.Action("Index", "Carrito") : Url.Action("Login", "Acceso");
+    var rutaVentas = estaAutenticado ? Url.Action("Index", "Ventas") : Url.Action("Login", "Acceso");
+    var rutaAcceso = estaAutenticado ? Url.Action("Logout", "Acceso") : Url.Action("Login", "Acceso");
+    var textoAcceso = estaAutenticado ? "Cerrar sesión" : "Iniciar sesión";
+}
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Comercial Sánchez ASP.NET</title>
+    @Styles.Render("~/Content/css")
+    @*Scripts.Render("~/bundles/modernizr")*@
+</head>
+<body
+    class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="@rutaInicio">Comercial Sánchez</a>
+        <!-- Sidebar Toggle-->
+        <button type="button" class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle"></button>
+        <!-- Navbar Search-->
+        @*<form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Buscar producto..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </form>*@
+        <!-- Navbar-->
+        <ul class="navbar-nav ms-auto me-0 me-md-3 my-2 my-md-0">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">@(Session["UsuarioCorreo"] ?? "Invitado")</a></li>
+                    <li><span class="dropdown-item-text text-muted">Rol: @usuarioRol</span></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    @if (Session["UsuarioCorreo"] == null)
+                    {
+                        <li><a class="dropdown-item" href="@Url.Action("Login", "Acceso")">Iniciar sesión</a></li>
+                    }
+                    else
+                    {
+                        <li><a class="dropdown-item" href="@Url.Action("Logout", "Acceso")">Cerrar sesión</a></li>
+                    }
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <!-- Dashboard -->
+                        <div class="sb-sidenav-menu-heading">Principal</div>
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")" href="@rutaInicio">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+
+                        @if (esAdministrador)
+                        {
+                            <div class="sb-sidenav-menu-heading">Administración</div>
+
+                            <!-- Menú Desplegable: Administración -->
+                            <a class="nav-link collapsed accordion-button-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin">
+                                <div class="sb-nav-link-icon"><i class="fas fa-user-shield"></i></div>
+                                <span>Gestión de Usuarios</span>
+                                <div class="sb-sidenav-collapse-arrow">
+                                    <i class="fas fa-angle-down"></i>
+                                </div>
+                            </a>
+                            <div class="collapse accordion-collapse" id="collapseAdmin" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Usuarios" ? "active" : "")" href="@Url.Action("Index", "Usuarios")">
+                                        <i class="fas fa-users-cog me-2"></i>Usuarios del Sistema
+                                    </a>
+                                    <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Clientes" ? "active" : "")" href="@Url.Action("Index", "Clientes")">
+                                        <i class="fas fa-user-friends me-2"></i>Clientes
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <div class="sb-sidenav-menu-heading">Catálogo</div>
+
+                            <!-- Menú Desplegable: Mantenimiento -->
+                            <a class="nav-link collapsed accordion-button-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseMantenimiento" aria-expanded="false" aria-controls="collapseMantenimiento">
+                                <div class="sb-nav-link-icon"><i class="fas fa-cogs"></i></div>
+                                <span>Mantenimiento</span>
+                                <div class="sb-sidenav-collapse-arrow">
+                                    <i class="fas fa-angle-down"></i>
+                                </div>
+                            </a>
+                            <div class="collapse accordion-collapse" id="collapseMantenimiento" data-bs-parent="#sidenavAccordion">
+                                <nav class="sb-sidenav-menu-nested nav">
+                                    <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Categorias" ? "active" : "")" href="@Url.Action("Index", "Categorias")">
+                                        <i class="fas fa-folder me-2"></i>Categorías
+                                    </a>
+                                    <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Marcas" ? "active" : "")" href="@Url.Action("Index", "Marcas")">
+                                        <i class="fas fa-tag me-2"></i>Marcas
+                                    </a>
+                                    <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Productos" ? "active" : "")" href="@Url.Action("Index", "Productos")">
+                                        <i class="fas fa-box me-2"></i>Productos
+                                    </a>
+                                </nav>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="sb-sidenav-menu-heading">Clientes</div>
+
+                            <!-- Para usuarios no administradores -->
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"].ToString() == "Clientes" ? "active" : "")" href="@rutaClientes">
+                                <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                                Clientes
+                            </a>
+                        }
+
+                        <!-- Menú Desplegable: Ventas -->
+                        <div class="sb-sidenav-menu-heading">Operaciones</div>
+                        <a class="nav-link collapsed accordion-button-custom" href="#" data-bs-toggle="collapse" data-bs-target="#collapseVentas" aria-expanded="false" aria-controls="collapseVentas">
+                            <div class="sb-nav-link-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <span>Ventas</span>
+                            <div class="sb-sidenav-collapse-arrow">
+                                <i class="fas fa-angle-down"></i>
+                            </div>
+                        </a>
+                        <div class="collapse accordion-collapse" id="collapseVentas" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Carrito" ? "active" : "")" href="@rutaCarrito">
+                                    <i class="fas fa-shopping-cart me-2"></i>Carrito de Compras
+                                </a>
+                                <a class="nav-link nav-link-submenu @(ViewContext.RouteData.Values["controller"].ToString() == "Ventas" ? "active" : "")" href="@rutaVentas">
+                                    <i class="fas fa-receipt me-2"></i>Historial de Ventas
+                                </a>
+                            </nav>
+                        </div>
+
+                        <!-- Cerrar Sesión -->
+                        <div class="sb-sidenav-menu-heading">Cuenta</div>
+                        <a class="nav-link" href="@rutaAcceso">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-@(estaAutenticado ? "sign-out-alt" : "sign-in-alt")"></i>
+                            </div>
+                            @textoAcceso
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Sesión iniciada como:</div>
+                    <div class="fw-bold">@(Session["UsuarioNombre"] ?? "Invitado")</div>
+                    <div class="small text-muted mt-1">
+                        <i class="fas fa-circle text-success me-1" style="font-size: 0.5rem;"></i>
+                        Rol: @usuarioRol
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    @if (TempData["MensajeError"] != null)
+                    {
+                        <div class="alert alert-danger mt-3">@TempData["MensajeError"]</div>
+                    }
+                    @if (TempData["MensajeOk"] != null)
+                    {
+                        <div class="alert alert-success mt-3">@TempData["MensajeOk"]</div>
+                    }
+                    @RenderBody()
+                </div>
+            </main>
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Comercial Sánchez @DateTime.Now.Year</div>
+                        <div>
+                            <a href="#">Política de Privacidad</a>
+                            &middot;
+                            <a href="#">Términos y Condiciones</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/complementos")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

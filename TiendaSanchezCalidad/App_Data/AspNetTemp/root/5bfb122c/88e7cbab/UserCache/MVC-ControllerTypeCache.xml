@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Este archivo se genera automáticamente. No modifique el contenido de este archivo.-->
+<typeCache lastModified="04/14/2026 22:05:54" mvcVersionId="c11f3b1e-27ba-4255-a48f-3fa4d01496ab">
+  <assembly name="TiendaSanchezCalidad, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null">
+    <module versionId="bcf0f5ec-4d38-4c04-97df-378dde884e8c">
+      <type>TiendaSanchezCalidad.Controllers.AccesoController</type>
+      <type>TiendaSanchezCalidad.Controllers.CarritoController</type>
+      <type>TiendaSanchezCalidad.Controllers.CategoriasController</type>
+      <type>TiendaSanchezCalidad.Controllers.ClientesController</type>
+      <type>TiendaSanchezCalidad.Controllers.DatabaseController</type>
+      <type>TiendaSanchezCalidad.Controllers.HomeController</type>
+      <type>TiendaSanchezCalidad.Controllers.MarcasController</type>
+      <type>TiendaSanchezCalidad.Controllers.ProductosController</type>
+      <type>TiendaSanchezCalidad.Controllers.UsuariosController</type>
+      <type>TiendaSanchezCalidad.Controllers.VentasController</type>
+    </module>
+  </assembly>
+</typeCache>

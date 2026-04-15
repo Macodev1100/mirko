@@ -1,0 +1,14 @@
+<Solution>
+  <Project Path="CapaDatos/CapaDatos.csproj" Id="6ef98c2b-fb32-411e-81df-385873bb2d2d" />
+  <Project Path="CapaEntidad/CapaEntidad.csproj" Id="927d26f5-0d39-4022-b136-8a806578733b" />
+  <Project Path="CapaNegocio/CapaNegocio.csproj" Id="2c241dcc-6675-49c4-b8ce-c8537c49d069" />
+  <Project Path="TiendaSanchezCalidad/TiendaSanchezCalidad.csproj" Id="18012443-b88f-41cc-8cfc-20de7e2ea390" Type="StartupProject" />
+  <Project Path="TiendaTienda/TiendaTienda.csproj" Id="b9f9b289-f7e9-45fc-92ec-5bffa1f5191e" />
+  <Configurations>
+    <Configuration Name="Debug|Any CPU" />
+    <Configuration Name="Release|Any CPU" />
+  </Configurations>
+  <StartupProjects>
+    <Project>{18012443-b88f-41cc-8cfc-20de7e2ea390}</Project>
+  </StartupProjects>
+</Solution>
