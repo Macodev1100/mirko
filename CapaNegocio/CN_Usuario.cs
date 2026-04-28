@@ -93,5 +93,10 @@ namespace CapaNegocio
 
             return _objCapaDato.Eliminar(idUsuario, out mensaje);
         }
+
+        public Usuario ObtenerPorId(int idUsuario)
+        {
+            return _objCapaDato.ObtenerPorId(idUsuario);
+        }
     }
 }

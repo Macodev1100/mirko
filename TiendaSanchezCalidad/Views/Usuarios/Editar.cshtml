@@ -18,6 +18,5 @@
         <div class="col-md-4"><label class="form-label">Nueva clave</label><input name="clave" type="password" class="form-control" value="" placeholder="Dejar en blanco para conservar" /></div>
         <div class="col-md-2"><label class="form-label">Rol</label><select name="rol" class="form-select"><option value="Administrador" @(Model.Rol == "Administrador" ? "selected=selected" : "")>Administrador</option><option value="Vendedor" @(Model.Rol == "Vendedor" ? "selected=selected" : "")>Vendedor</option></select></div>
         <div class="col-md-3 d-flex align-items-end"><div class="form-check"><input type="hidden" name="reestablecer" value="false" /><input name="reestablecer" class="form-check-input" type="checkbox" value="true" @(Model.Reestablecer ? "checked=checked" : "") /><label class="form-check-label">Reestablecer</label></div></div>
-        <div class="col-md-3 d-flex align-items-end"><div class="form-check"><input type="hidden" name="activo" value="false" /><input name="activo" class="form-check-input" type="checkbox" value="true" @(Model.Activo ? "checked=checked" : "") /><label class="form-check-label">Activo</label></div></div>
     </div><div class="card-footer text-end"><a class="btn btn-secondary" href="@Url.Action("Index", "Usuarios")">Volver</a><button class="btn btn-primary" type="submit">Actualizar</button></div></div>
 }

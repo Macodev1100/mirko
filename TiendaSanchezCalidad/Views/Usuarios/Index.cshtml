@@ -89,7 +89,7 @@
                             {
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="idUsuario" value="@item.IdUsuario" />
-                                <input type="hidden" name="nuevoEstado" value="@(!item.Activo)" />
+                                <input type="hidden" name="nuevoEstado" value="@((!item.Activo).ToString().ToLower())" />
                                 if (item.Activo)
                                 {
                                     <button type="submit" class="btn btn-sm btn-secondary w-100" onclick="return confirm('¿Desactivar usuario @item.Nombre @item.Apellido?');">

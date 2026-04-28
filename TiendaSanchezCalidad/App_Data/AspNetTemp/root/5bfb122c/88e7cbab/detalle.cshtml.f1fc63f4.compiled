@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<preserve resultType="2" virtualPath="/Views/Ventas/Detalle.cshtml" hash="30985144" filehash="fffff9cc98456ae6" flags="110000" assembly="App_Web_u4wpal2h" type="ASP._Page_Views_Ventas_Detalle_cshtml">
-    <filedeps>
-        <filedep name="/Views/Ventas/Detalle.cshtml" />
-    </filedeps>
-</preserve>

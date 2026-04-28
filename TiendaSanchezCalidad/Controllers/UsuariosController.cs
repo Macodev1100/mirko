@@ -83,10 +83,18 @@ namespace TiendaSanchezCalidad.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Editar(int idUsuario, string nombre, string apellido, string correo, string clave, string rol, bool reestablecer = false, bool activo = true)
+        public ActionResult Editar(int idUsuario, string nombre, string apellido, string correo, string clave, string rol, bool reestablecer = false)
         {
             ActionResult acceso = ValidarSesion();
             if (acceso != null) return acceso;
+
+            // Obtener el usuario actual para preservar el estado Activo (OPTIMIZADO: consulta directa)
+            Usuario usuarioActual = _usuario.ObtenerPorId(idUsuario);
+            if (usuarioActual == null)
+            {
+                TempData["MensajeError"] = "Usuario no encontrado.";
+                return RedirectToAction("Index");
+            }
 
             Usuario obj = new Usuario
             {
@@ -97,7 +105,7 @@ namespace TiendaSanchezCalidad.Controllers
                 Clave = clave,
                 Rol = rol,
                 Reestablecer = reestablecer,
-                Activo = activo
+                Activo = usuarioActual.Activo  // Preservar el estado actual
             };
 
             string mensaje;
@@ -132,8 +140,8 @@ namespace TiendaSanchezCalidad.Controllers
             ActionResult acceso = ValidarSesion();
             if (acceso != null) return acceso;
 
-            // Obtener el usuario actual
-            Usuario usuario = _usuario.Listar().Find(x => x.IdUsuario == idUsuario);
+            // Obtener el usuario (OPTIMIZADO: consulta directa)
+            Usuario usuario = _usuario.ObtenerPorId(idUsuario);
             if (usuario == null)
             {
                 TempData["MensajeError"] = "Usuario no encontrado.";

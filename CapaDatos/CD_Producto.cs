@@ -199,5 +199,33 @@ namespace CapaDatos
 
             return resultado;
         }
+
+        public int Contar()
+        {
+            int total = 0;
+
+            if (string.IsNullOrWhiteSpace(Conexion.CN))
+            {
+                return total;
+            }
+
+            try
+            {
+                using (SqlConnection oconexion = new SqlConnection(Conexion.CN))
+                {
+                    SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM PRODUCTO", oconexion);
+                    cmd.CommandType = System.Data.CommandType.Text;
+
+                    oconexion.Open();
+                    total = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch
+            {
+                total = 0;
+            }
+
+            return total;
+        }
     }
 }

@@ -1,6 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<preserve resultType="2" virtualPath="/Views/Marcas/Crear.cshtml" hash="30985144" filehash="ffffcf7881df55ca" flags="110000" assembly="App_Web_mt3dantd" type="ASP._Page_Views_Marcas_Crear_cshtml">
-    <filedeps>
-        <filedep name="/Views/Marcas/Crear.cshtml" />
-    </filedeps>
-</preserve>

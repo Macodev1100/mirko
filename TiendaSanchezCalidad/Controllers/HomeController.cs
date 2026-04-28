@@ -17,19 +17,27 @@ namespace TiendaSanchezCalidad.Controllers
 
             try
             {
-                ViewBag.TotalProductos = new CN_Producto().Listar().Count;
-                ViewBag.TotalCategorias = new CN_Categoria().Listar().Count;
-                ViewBag.TotalMarcas = new CN_Marca().Listar().Count;
-                ViewBag.TotalUsuarios = new CN_Usuario().Listar().Count;
-                ViewBag.TotalClientes = new CN_Cliente().Listar().Count;
-                ViewBag.TotalVentas = new CN_Venta().Listar().Count;
-                var ventas = new CN_Venta().Listar();
-                ViewBag.TotalCarrito = new CN_Carrito().Listar().Sum(x => x.Cantidad);
-                ViewBag.MontoVendido = ventas.Sum(x => x.MontoTotal);
+                // UNA SOLA CONSULTA optimizada en lugar de 8 consultas separadas
+                var stats = new CN_Estadisticas().ObtenerEstadisticasDashboard();
+
+                ViewBag.TotalProductos = stats.TotalProductos;
+                ViewBag.TotalCategorias = stats.TotalCategorias;
+                ViewBag.TotalMarcas = stats.TotalMarcas;
+                ViewBag.TotalUsuarios = stats.TotalUsuarios;
+                ViewBag.TotalClientes = stats.TotalClientes;
+                ViewBag.TotalVentas = stats.TotalVentas;
+                ViewBag.TotalCarrito = stats.TotalCarrito;
+                ViewBag.MontoVendido = stats.MontoTotalVendido;
+
+                // Datos para gráficos
                 ViewBag.ChartLabels = JsonConvert.SerializeObject(new[] { "Productos", "Clientes", "Ventas", "Usuarios" });
-                ViewBag.ChartValues = JsonConvert.SerializeObject(new[] { ViewBag.TotalProductos, ViewBag.TotalClientes, ViewBag.TotalVentas, ViewBag.TotalUsuarios });
-                ViewBag.ChartVentasLabels = JsonConvert.SerializeObject(ventas.Take(5).Select(x => x.IdTransaccion).ToArray());
-                ViewBag.ChartVentasValues = JsonConvert.SerializeObject(ventas.Take(5).Select(x => x.MontoTotal).ToArray());
+                ViewBag.ChartValues = JsonConvert.SerializeObject(new[] { stats.TotalProductos, stats.TotalClientes, stats.TotalVentas, stats.TotalUsuarios });
+
+                // Solo obtener últimas 5 ventas para el gráfico (si es necesario)
+                var ventasRecientes = new CN_Venta().Listar().Take(5).ToList();
+                ViewBag.ChartVentasLabels = JsonConvert.SerializeObject(ventasRecientes.Select(x => x.IdTransaccion).ToArray());
+                ViewBag.ChartVentasValues = JsonConvert.SerializeObject(ventasRecientes.Select(x => x.MontoTotal).ToArray());
+
                 ViewBag.EstadoConexion = "Sistema operativo y conectado a la estructura de datos";
             }
             catch

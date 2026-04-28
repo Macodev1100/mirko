@@ -214,6 +214,54 @@ namespace CapaDatos
             return resultado;
         }
 
+        public Usuario ObtenerPorId(int idUsuario)
+        {
+            Usuario usuario = null;
+
+            if (string.IsNullOrWhiteSpace(Conexion.CN))
+            {
+                return usuario;
+            }
+
+            try
+            {
+                using (SqlConnection oconexion = new SqlConnection(Conexion.CN))
+                {
+                    string query = "SELECT IdUsuario, Nombre, Apellido, Correo, Clave, Rol, Reestablecer, Activo, FechaRegistro FROM USUARIO WHERE IdUsuario = @IdUsuario";
+                    SqlCommand cmd = new SqlCommand(query, oconexion);
+                    cmd.Parameters.AddWithValue("@IdUsuario", idUsuario);
+                    cmd.CommandType = System.Data.CommandType.Text;
+
+                    oconexion.Open();
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            usuario = new Usuario
+                            {
+                                IdUsuario = Convert.ToInt32(dr["IdUsuario"]),
+                                Nombre = dr["Nombre"].ToString(),
+                                Apellido = dr["Apellido"].ToString(),
+                                Correo = dr["Correo"].ToString(),
+                                Clave = dr["Clave"].ToString(),
+                                Rol = dr["Rol"].ToString(),
+                                Reestablecer = Convert.ToBoolean(dr["Reestablecer"]),
+                                Activo = Convert.ToBoolean(dr["Activo"]),
+                                FechaRegistro = Convert.ToDateTime(dr["FechaRegistro"])
+                            };
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                usuario = null;
+            }
+
+            return usuario;
+        }
+
         private string CrearHashSha256(string texto)
         {
             using (SHA256 sha256 = SHA256.Create())

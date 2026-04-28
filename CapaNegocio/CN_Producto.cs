@@ -111,5 +111,10 @@ namespace CapaNegocio
 
             return _objCapaDato.Eliminar(idProducto, out mensaje);
         }
+
+        public int Contar()
+        {
+            return _objCapaDato.Contar();
+        }
     }
 }

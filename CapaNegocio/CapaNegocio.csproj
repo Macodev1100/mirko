@@ -44,6 +44,7 @@
     <Compile Include="CN_Carrito.cs" />
     <Compile Include="CN_Categoria.cs" />
     <Compile Include="CN_Cliente.cs" />
+    <Compile Include="CN_Estadisticas.cs" />
     <Compile Include="CN_Marca.cs" />
     <Compile Include="CN_Producto.cs" />
     <Compile Include="CN_Usuario.cs" />

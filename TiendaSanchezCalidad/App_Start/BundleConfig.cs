@@ -43,8 +43,8 @@ namespace TiendaSanchezCalidad
             cssBundle.Transforms.Clear();
             bundles.Add(cssBundle);
 
-            // Deshabilitar completamente la optimización para evitar problemas con ES6
-            BundleTable.EnableOptimizations = false;
+            // Habilitar optimización para producción (minificación y bundling)
+            BundleTable.EnableOptimizations = true;
         }
     }
 }
